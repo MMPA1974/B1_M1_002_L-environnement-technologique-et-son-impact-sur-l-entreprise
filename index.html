@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1_M1_002_L'environnement technologique et son impact sur l'entreprise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #d1d5db;
+        }
+        /* New Color Palette: Blue, Orange, Magenta */
+        .brand-blue { color: #3b82f6; }
+        .brand-orange { color: #f97316; }
+        .brand-magenta { color: #d946ef; }
+        .brand-violet { color: #8b5cf6; }
+        .brand-sky { color: #38bdf8; }
+        
+        .bg-brand-blue { background-color: #3b82f6; }
+        .bg-brand-orange { background-color: #f97316; }
+        .bg-brand-magenta { background-color: #d946ef; }
+
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        
+        .quiz-option:hover { background-color: #374151; }
+        .tab-button { padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; }
+        .tab-button.active { background-color: #3b82f6; color: #ffffff; border-color: #3b82f6; }
+        .tab-button:not(.active) { background-color: #1f2937; color: #d1d5db; border-color: #4b5563; }
+        
+        .course-content h3 { font-size: 1.875rem; font-weight: 700; color: #8b5cf6; margin-top: 2rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #4b5563; }
+        .course-content h4 { font-size: 1.5rem; font-weight: 600; color: #d946ef; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .course-content p { margin-bottom: 1rem; line-height: 1.75; }
+        .course-content ul { list-style: none; padding-left: 1rem; margin-bottom: 1rem; }
+        .course-content li { margin-bottom: 0.75rem; position: relative; padding-left: 1.5rem; }
+        .course-content li::before { content: '•'; position: absolute; left: 0; color: #3b82f6; font-weight: bold; }
+        
+        .example-box, .reflection-box { background-color: #1f2937; padding: 1rem; margin-top: 1.5rem; border-radius: 0.25rem; }
+        .example-box { border-left: 4px solid #f97316; }
+        .reflection-box { border-left: 4px solid #38bdf8; }
+        .example-box p, .reflection-box p { margin: 0; }
+        
+        #fireworks-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .firework { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; animation: firework-animation 3s forwards; }
+        @keyframes firework-animation { 0% { transform: translateY(100vh) scale(1); opacity: 1; } 100% { transform: translateY(-10vh) scale(0); opacity: 0; } }
+        
+        .stat-card { background-color: #1f2937; padding: 1.5rem; border-radius: 1rem; text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: 900; }
+        .stat-label { font-size: 1rem; color: #9ca3af; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.visible { opacity: 1; pointer-events: auto; }
+        .modal-content { background-color: #1f2937; padding: 2rem; border-radius: 1rem; max-width: 90%; width: 500px; position: relative; transform: scale(0.95); transition: transform 0.3s ease; }
+        .modal-overlay.visible .modal-content { transform: scale(1); }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; cursor: pointer; font-size: 1.5rem; line-height: 1; }
+    </style>
+</head>
+<body class="text-gray-300">
+    <div id="fireworks-container"></div>
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="modal-content" class="modal-content">
+            <span id="modal-close" class="modal-close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-black brand-blue mb-4">
+                <span class="block text-2xl font-semibold text-gray-400">B1_M1_002</span>
+                <span class="block mt-1 text-4xl">L'environnement technologique et son impact sur l'entreprise</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">Un outil interactif pour décoder les vagues du changement technologique.</p>
+        </header>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button id="tab-course" class="tab-button active">Documentation</button>
+            <button id="tab-infographic" class="tab-button">L'Infographie Interactive</button>
+            <button id="tab-casestudy" class="tab-button">Étude de Cas : Netflix</button>
+            <button id="tab-glossary" class="tab-button">📚 Glossaire</button>
+        </div>
+
+        <main>
+            <div id="course-content" class="course-content bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10"></div>
+            <div id="casestudy-content" class="hidden course-content bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10"></div>
+            <div id="glossary-content" class="hidden course-content bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10"></div>
+            <div id="infographic-content" class="hidden space-y-16">
+                
+                <section id="piliers" class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10">
+                    <h2 class="text-3xl font-bold brand-violet mb-2 text-center">1. Les Piliers de la Transformation Numérique</h2>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">Ces technologies sont les briques qui construisent le monde de demain. Cliquez sur une carte pour en savoir plus.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center mb-10">
+                        <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('IA & Machine Learning', '🤖', 'L’IA permet aux machines d’apprendre et de raisonner. Netflix l’utilise pour recommander des films, économisant ainsi plus d’un milliard de dollars par an en fidélisation client.')"><p class="text-4xl mb-3">🤖</p><h3 class="font-bold text-lg text-sky-400">IA & Machine Learning</h3></div>
+                        <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('Big Data', '📊', 'Le Big Data est l’analyse de volumes massifs de données. Les supermarchés l’utilisent pour analyser les tickets de caisse et optimiser le placement des produits en rayon.')"><p class="text-4xl mb-3">📊</p><h3 class="font-bold text-lg text-blue-400">Big Data</h3></div>
+                        <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('Cloud Computing', '☁️', 'Le Cloud offre une puissance de calcul et un stockage flexibles via internet. Des millions d’entreprises, de la startup au grand groupe, utilisent Amazon Web Services (AWS) pour fonctionner sans posséder de serveurs.')"><p class="text-4xl mb-3">☁️</p><h3 class="font-bold text-lg text-magenta-400">Cloud Computing</h3></div>
+                        <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('Internet des Objets (IoT)', '🌐', 'L’IoT connecte des objets du quotidien à internet. Les thermostats intelligents comme Nest apprennent vos habitudes pour optimiser le chauffage et économiser de l’énergie.')"><p class="text-4xl mb-3">🌐</p><h3 class="font-bold text-lg text-orange-400">Internet des Objets (IoT)</h3></div>
+                        <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('Blockchain', '🔗', 'La Blockchain est un registre numérique sécurisé et décentralisé. Carrefour l’utilise pour garantir la traçabilité de ses poulets, du fermier au consommateur.')"><p class="text-4xl mb-3">🔗</p><h3 class="font-bold text-lg text-violet-400">Blockchain</h3></div>
+                         <div class="bg-gray-900 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="showPillarInfo('Métavers & XR', '🕶️', 'Le Métavers et la Réalité Étendue (XR) créent des expériences immersives. IKEA permet de visualiser des meubles en 3D dans votre salon via votre smartphone avant de les acheter.')"><p class="text-4xl mb-3">🕶️</p><h3 class="font-bold text-lg text-sky-400">Métavers & XR</h3></div>
+                    </div>
+                </section>
+
+                <section id="impacts" class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10">
+                    <h2 class="text-3xl font-bold brand-magenta mb-2 text-center">2. L'Impact sur l'Entreprise</h2>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">La technologie ne change pas seulement les outils, elle réinvente la manière de créer de la valeur et d'opérer.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                             <h3 class="text-2xl font-bold brand-magenta mb-4 text-center">Nouveaux Business Models</h3>
+                            <div class="chart-container h-80"><canvas id="modelsChart"></canvas></div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold brand-orange mb-4 text-center">Optimisation des Opérations</h3>
+                            <div class="space-y-4">
+                                <div class="stat-card"><p class="stat-number brand-sky">40%</p><p class="stat-label">de réduction des coûts de maintenance grâce à l'IoT prédictif</p></div>
+                                <div class="stat-card"><p class="stat-number brand-blue">60%</p><p class="stat-label">d'amélioration de la productivité sur les tâches répétitives grâce à la RPA</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="strategie" class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10">
+                    <h2 class="text-3xl font-bold brand-sky mb-2 text-center">3. Piloter dans la Turbulence</h2>
+                    <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">Subir la technologie est une recette pour l'échec. La piloter est un impératif stratégique.</p>
+                    <div class="chart-container h-80 md:h-96"><canvas id="strategyChart"></canvas></div>
+                </section>
+
+                <section id="quiz" class="bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10">
+                    <h2 class="text-3xl font-bold brand-violet mb-8 text-center">Testez vos connaissances</h2>
+                    <div id="quiz-container" class="max-w-2xl mx-auto bg-gray-900 p-8 rounded-xl">
+                        <div id="question-container"><p id="question-text" class="text-xl font-semibold mb-6"></p><div id="options-container" class="space-y-4"></div></div>
+                        <div id="feedback-container" class="mt-6 text-center"><p id="feedback-text" class="text-lg"></p><p id="timer-text" class="text-red-400 font-bold text-2xl mt-2"></p></div>
+                        <div id="completion-container" class="hidden text-center"><p class="text-8xl">🥇</p><p class="text-2xl font-bold text-blue-400 mt-4">Félicitations ! Quiz terminé avec succès !</p><p class="mt-2 text-gray-400">Vous avez une excellente vision de l'environnement technologique.</p></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="text-center mt-16 border-t border-gray-700 pt-8">
+            <p class="font-bold brand-blue text-xl">De la Contrainte à l'Opportunité</p>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-2">L'agilité n'est plus un avantage concurrentiel, c'est le prix d'entrée sur le marché de demain.</p>
+        </footer>
+    </div>
+
+    <script>
+        const courseHTML = `
+            <h3>🌊 Introduction : La Vague Incessante du Changement</h3>
+            <p>L'environnement technologique désigne l'ensemble des forces et des innovations issues de la science et de la technique qui influencent l'activité d'une entreprise. Autrefois, le changement technologique était un événement ponctuel. Aujourd'hui, c'est une vague continue et de plus en plus rapide qui redéfinit en permanence les règles du jeu.</p>
+            <div class="reflection-box"><p class="font-bold text-sky-300 mb-2">🤔 À vous de jouer !</p><p class="text-sm text-gray-300">Pensez à une technologie qui a radicalement changé une industrie que vous connaissez (ex: la photo numérique, le streaming musical).</p></div>
+            <h3>🗺️ Partie 1 : Cartographie de l'Environnement Technologique Actuel</h3>
+            <h4>Les Piliers de la Transformation Numérique</h4>
+            <ul>
+                <li><strong>Intelligence Artificielle (IA) :</strong> Capacité d'une machine à imiter des fonctions cognitives humaines.</li>
+                <li><strong>Big Data :</strong> L'explosion du volume de données générées.</li>
+                <li><strong>Cloud Computing :</strong> Accès via internet à des services informatiques distants.</li>
+                <li><strong>Internet des Objets (IoT) :</strong> Le réseau d'objets physiques connectés.</li>
+                <li><strong>Blockchain :</strong> Technologie de stockage et de transmission d'informations, transparente et sécurisée.</li>
+            </ul>
+            <h3>💥 Partie 2 : L'Impact Multidimensionnel sur l'Entreprise</h3>
+            <h4>2.1. Impact sur les Modèles Économiques</h4>
+            <ul>
+                <li><strong>Modèles de plateforme :</strong> Mettre en relation des offreurs et des demandeurs (ex: Uber, Airbnb).</li>
+                <li><strong>Modèles d'abonnement :</strong> Vendre un service ou un accès plutôt qu'un produit (ex: Netflix, Spotify).</li>
+                <li><strong>Modèles "Freemium" :</strong> Proposer une offre de base gratuite pour convertir en clients payants (ex: LinkedIn).</li>
+            </ul>
+            <div class="reflection-box"><p class="font-bold text-sky-300 mb-2">🤔 À vous de jouer !</p><p class="text-sm text-gray-300">Pouvez-vous identifier le business model d'une application que vous utilisez tous les jours ?</p></div>
+            <h3>🧭 Partie 3 : Piloter la Stratégie dans un Environnement Turbulent</h3>
+            <h4>3.1. La Veille Technologique</h4>
+            <p>Un processus organisé de surveillance pour identifier les signaux faibles qui pourraient devenir les tendances de demain.</p>
+            <h4>3.2. L'Intégration de l'Innovation</h4>
+            <ul>
+                <li><strong>Innovation Incrémentale :</strong> Améliorer l'existant.</li>
+                <li><strong>Innovation de Rupture (Disruptive) :</strong> Créer un nouveau modèle qui rend l'ancien obsolète.</li>
+            </ul>
+            <h4>3.3. La Gestion des Risques Associés</h4>
+            <ul>
+                <li><strong>Cybersécurité :</strong> La digitalisation augmente la surface d'attaque des entreprises.</li>
+                <li><strong>Éthique :</strong> Utiliser l'IA et les données de manière responsable (cf. RGPD).</li>
+                <li><strong>Dépendance Technologique :</strong> Éviter la dépendance à un seul fournisseur.</li>
+            </ul>
+            <h3>🔮 Partie 4 : Vers le Futur - Technologies Émergentes</h3>
+            <ul>
+                <li><strong>IA Générative :</strong> IA capables de créer du contenu (texte, images).</li>
+                <li><strong>Edge Computing :</strong> Traitement des données au plus près de la source.</li>
+                <li><strong>Métavers & Web3 :</strong> Convergence de la VR/AR, de la blockchain et de l'IA.</li>
+            </ul>
+        `;
+        const caseStudyHTML = `
+            <h3>🏭 Étude de Cas : Netflix</h3>
+            <p>Netflix est un exemple parfait d'entreprise qui a non seulement survécu mais a dominé grâce à sa maîtrise de l'environnement technologique. Analysons comment les concepts du cours s'y appliquent.</p>
+            <h4>1. Le Business Model : De la Rupture à l'Abonnement</h4>
+            <p>Initialement, Netflix a provoqué une <strong>innovation de rupture</strong> en proposant la location de DVD par courrier, rendant obsolètes les magasins de location vidéo comme Blockbuster. Puis, l'entreprise a pivoté vers un <strong>modèle d'abonnement</strong> pour le streaming, changeant à nouveau les règles du jeu.</p>
+            <h4>2. La Synergie des Piliers Technologiques</h4>
+            <ul>
+                <li><strong>Cloud Computing :</strong> Toute l'infrastructure de Netflix repose sur Amazon Web Services (AWS). Cela leur donne une flexibilité quasi infinie pour gérer les pics de trafic mondiaux (ex: le soir quand tout le monde se connecte) sans avoir à gérer un seul serveur physique.</li>
+                <li><strong>Big Data :</strong> Netflix collecte des milliards de points de données chaque jour : ce que vous regardez, quand vous mettez sur pause, ce que vous abandonnez, les images sur lesquelles vous cliquez...</li>
+                <li><strong>Intelligence Artificielle :</strong> C'est ici que la magie opère. L'IA analyse ce Big Data pour :
+                    <ul>
+                        <li><strong>Personnaliser les recommandations :</strong> Le fameux algorithme qui vous propose le prochain film ou la prochaine série. C'est la clé de leur fidélisation.</li>
+                        <li><strong>Optimiser la production :</strong> En analysant les données, Netflix peut prédire quel type de contenu aura du succès auprès de quel public, et ainsi investir des milliards de dollars plus intelligemment.</li>
+                        <li><strong>Personnaliser les vignettes :</strong> L'IA teste et choisit l'image de présentation d'un film qui a le plus de chances de vous faire cliquer, en fonction de vos goûts.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h4>3. Piloter dans la Turbulence</h4>
+            <p>Netflix est en <strong>veille technologique</strong> constante. L'entreprise investit massivement en R&D pour améliorer ses algorithmes et la qualité de son streaming. Elle gère également d'énormes <strong>risques</strong>, notamment en matière de <strong>cybersécurité</strong> pour protéger ses contenus et les données de ses millions d'abonnés.</p>
+            <div class="reflection-box"><p class="font-bold text-sky-300 mb-2">🤔 À vous de jouer !</p><p class="text-sm text-gray-300">Quelles autres entreprises technologiques (GAFAM ou autres) utilisent une synergie similaire entre Cloud, Big Data et IA ?</p></div>
+        `;
+        const glossaryHTML = `
+            <h3 class="brand-violet !mt-0">📚 Glossaire</h3>
+            <h4>IA (Intelligence Artificielle)</h4><p>Capacité d'une machine à imiter des fonctions cognitives humaines.</p>
+            <h4>Big Data</h4><p>Ensembles de données si volumineux qu'ils dépassent l'intuition et les capacités humaines d'analyse.</p>
+            <h4>Cloud Computing</h4><p>Fourniture de services informatiques (serveurs, stockage, etc.) via Internet.</p>
+            <h4>IoT (Internet of Things)</h4><p>Réseau d'objets physiques connectés à internet.</p>
+            <h4>Blockchain</h4><p>Technologie de registre distribué, sécurisé et transparent.</p>
+            <h4>RPA (Robotic Process Automation)</h4><p>Technologie qui automatise les tâches administratives répétitives.</p>
+            <h4>SaaS (Software as a Service)</h4><p>Modèle de distribution de logiciels où les applications sont hébergées par un fournisseur et mises à disposition des clients via Internet.</p>
+            <h4>Web3</h4><p>Vision d'un nouvel Internet décentralisé basé sur la blockchain.</p>
+        `;
+
+        document.getElementById('course-content').innerHTML = courseHTML;
+        document.getElementById('casestudy-content').innerHTML = caseStudyHTML;
+        document.getElementById('glossary-content').innerHTML = glossaryHTML;
+
+        const tabs = [
+            { btn: document.getElementById('tab-course'), content: document.getElementById('course-content') },
+            { btn: document.getElementById('tab-infographic'), content: document.getElementById('infographic-content') },
+            { btn: document.getElementById('tab-casestudy'), content: document.getElementById('casestudy-content') },
+            { btn: document.getElementById('tab-glossary'), content: document.getElementById('glossary-content') }
+        ];
+
+        tabs.forEach(tab => {
+            tab.btn.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.content.classList.add('hidden');
+                    t.btn.classList.remove('active');
+                });
+                tab.content.classList.remove('hidden');
+                tab.btn.classList.add('active');
+            });
+        });
+
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.getElementById('modal-close');
+        
+        function showPillarInfo(title, emoji, text) {
+            modalBody.innerHTML = `<div class="text-center"><p class="text-5xl mb-4">${emoji}</p><h3 class="text-2xl font-bold brand-blue mb-4">${title}</h3><p class="text-gray-300">${text}</p></div>`;
+            modalOverlay.classList.add('visible');
+        }
+        
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) { modalOverlay.classList.remove('visible'); } });
+        modalClose.addEventListener('click', () => { modalOverlay.classList.remove('visible'); });
+
+
+        const quizData = [
+            { question: "Quelle technologie est caractérisée par les '3 V' (Volume, Vitesse, Variété) ?", options: ["IA", "Cloud Computing", "Big Data", "Blockchain"], correctAnswer: 2 },
+            { question: "Le modèle économique de Netflix ou Spotify est un exemple de...", options: ["Modèle de plateforme", "Modèle d'abonnement", "Modèle Freemium", "Modèle de rupture"], correctAnswer: 1 },
+            { question: "La maintenance prédictive dans une usine est une application typique de...", options: ["La Blockchain", "L'Internet des Objets (IoT)", "Le Cloud", "La RPA"], correctAnswer: 1 },
+            { question: "L'approche 'Test & Learn' consiste à...", options: ["Lancer un produit à grande échelle immédiatement", "Améliorer un processus existant", "Surveiller les concurrents", "Tester des solutions à petite échelle avant de généraliser"], correctAnswer: 3 },
+            { question: "Quelle technologie émergente est liée aux univers virtuels et à la blockchain ?", options: ["IA Générative", "Edge Computing", "Métavers & Web3", "Big Data"], correctAnswer: 2 },
+            { question: "Uber et Airbnb sont des exemples de...", options: ["Modèles d'abonnement", "Modèles de plateforme", "Modèles Freemium", "Innovation incrémentale"], correctAnswer: 1 },
+            { question: "Quelle est la clé pour survivre dans l'environnement technologique actuel selon la conclusion ?", options: ["La technologie elle-même", "La taille de l'entreprise", "La capacité à changer, apprendre et s'adapter", "Le budget R&D"], correctAnswer: 2 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let timerInterval;
+        let isBlocked = false;
+
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const feedbackTextEl = document.getElementById('feedback-text');
+        const timerTextEl = document.getElementById('timer-text');
+        const questionContainerEl = document.getElementById('question-container');
+        const completionContainerEl = document.getElementById('completion-container');
+
+        function startFireworks() {
+            const container = document.getElementById('fireworks-container');
+            const colors = ['#3b82f6', '#f97316', '#d946ef', '#8b5cf6', '#38bdf8'];
+            for (let i = 0; i < 100; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                firework.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(firework);
+                setTimeout(() => firework.remove(), 4000);
+            }
+        }
+
+        function renderQuestion() {
+            feedbackTextEl.textContent = '';
+            timerTextEl.textContent = '';
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionTextEl.textContent = `Question ${currentQuestionIndex + 1}: ${currentQuestion.question}`;
+            optionsContainerEl.innerHTML = '';
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'quiz-option', 'transition-colors', 'duration-200');
+                button.onclick = () => checkAnswer(index);
+                optionsContainerEl.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isBlocked) return;
+            const currentQuestion = quizData[currentQuestionIndex];
+            if (selectedIndex === currentQuestion.correctAnswer) {
+                feedbackTextEl.textContent = 'Bonne réponse !';
+                feedbackTextEl.classList.remove('text-red-400');
+                feedbackTextEl.classList.add('text-blue-400');
+                currentQuestionIndex++;
+                setTimeout(() => {
+                    if (currentQuestionIndex < quizData.length) {
+                        renderQuestion();
+                    } else {
+                        questionContainerEl.classList.add('hidden');
+                        completionContainerEl.classList.remove('hidden');
+                        startFireworks();
+                    }
+                }, 1000);
+            } else {
+                feedbackTextEl.textContent = 'Réponse incorrecte. Veuillez relire le document.';
+                feedbackTextEl.classList.remove('text-blue-400');
+                feedbackTextEl.classList.add('text-red-400');
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            isBlocked = true;
+            let timeLeft = 60;
+            optionsContainerEl.querySelectorAll('button').forEach(b => b.disabled = true);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerTextEl.textContent = `Veuillez patienter ${timeLeft}s...`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerTextEl.textContent = '';
+                    feedbackTextEl.textContent = 'Vous pouvez essayer à nouveau.';
+                    feedbackTextEl.classList.remove('text-red-400');
+                    feedbackTextEl.classList.add('text-gray-400');
+                    isBlocked = false;
+                    optionsContainerEl.querySelectorAll('button').forEach(b => b.disabled = false);
+                }
+            }, 1000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderQuestion);
+
+        const chartJsTooltip = { plugins: { tooltip: { callbacks: { title: function(tooltipItems) { const item = tooltipItems[0]; let label = item.chart.data.labels[item.dataIndex]; if (Array.isArray(label)) { return label.join(" "); } return label; } } }, legend: { labels: { color: '#d1d5db', font: { family: 'Inter' } } } } };
+        
+        const modelsData = {
+            labels: ["Plateforme", "Abonnement", "Freemium"],
+            datasets: [{
+                label: 'Popularité des Nouveaux Modèles',
+                data: [85, 90, 75],
+                backgroundColor: ['#3b82f6', '#d946ef', '#f97316'],
+                borderColor: '#1f2937',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('modelsChart'), { type: 'bar', data: modelsData, options: { ...chartJsTooltip, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255, 255, 255, 0.2)' }, ticks: { color: '#d1d5db' } }, x: { grid: { display: false }, ticks: { color: '#d1d5db' } } }, plugins: { legend: { display: false } } } });
+
+        const strategyData = { labels: ["Veille Technologique", "Intégration de l’Innovation", "Gestion des Risques", "Culture d’Agilité", "Formation Continue"], datasets: [{ label: "Axes Stratégiques", data: [8, 9, 7, 10, 8], fill: true, backgroundColor: 'rgba(139, 92, 246, 0.3)', borderColor: '#8b5cf6', pointBackgroundColor: '#8b5cf6', pointBorderColor: '#fff', pointHoverBackgroundColor: '#fff', pointHoverBorderColor: '#8b5cf6' }] };
+        new Chart(document.getElementById('strategyChart'), { type: 'radar', data: strategyData, options: { ...chartJsTooltip, maintainAspectRatio: false, scales: { r: { angleLines: { color: 'rgba(255, 255, 255, 0.2)' }, grid: { color: 'rgba(255, 255, 255, 0.2)' }, pointLabels: { color: '#d1d5db', font: { size: 14, family: 'Inter' } }, ticks: { display: false, backdropColor: 'transparent' } } } } });
+    </script>
+</body>
+</html>
